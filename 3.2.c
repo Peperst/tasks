@@ -44,11 +44,11 @@ double sumN(const int n);
 double sumE(const double e);
 
 /**
- * @brief Вычисляет рекуррентный коэффициент перехода между членами последовательности
- * @param i индекс шага (i = 0 соответствует k = 1)
+ * @brief Вычисляет рекуррентный коэффициент перехода от текущего члена последовательности к следующему
+ * @param k номер текущего члена последовательности (k >= 1)
  * @return Коэффициент перехода к следующему члену
  */
-double getCoef(const int i);
+double getCoef(const int k);
 
 /**
  * @brief Точка входа в программу
@@ -75,7 +75,7 @@ double getValue(const char* message)
         printf("%s", message);
     }
     double value = 0.0;
-    if (scanf("%lf", &value) != 1)
+    if (scanf("%lf", &value) != 1 || !isfinite(value))
     {
         printf("Input error\n");
         exit(1);
@@ -116,20 +116,20 @@ void checkEpsilon(const double e)
     }
 }
 
-double getCoef(const int i)
+double getCoef(const int k)
 {
-    return -(i + 2.0) / (i + 6.0);
+    return -(k + 1.0) / (k + 5.0);
 }
 
 double sumN(const int n)
 {
     double a = -1.0 / 120.0;
-    double result = 0.0;
+    double result = a;
 
-    for (int i = 0; i < n; i++)
+    for (int k = 1; k < n; k++)
     {
+        a *= getCoef(k);
         result += a;
-        a *= getCoef(i);
     }
 
     return result;
@@ -140,10 +140,10 @@ double sumE(const double e)
     double a = -1.0 / 120.0;
     double result = 0.0;
 
-    for (int i = 0; fabs(a) >= e - DBL_EPSILON; i++)
+    for (int k = 1; fabs(a) >= e - DBL_EPSILON; k++)
     {
         result += a;
-        a *= getCoef(i);
+        a *= getCoef(k);
     }
 
     return result;
