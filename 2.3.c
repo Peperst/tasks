@@ -1,12 +1,9 @@
+#define _USE_MATH_DEFINES // for C
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
 #include <stdbool.h>
 #include <float.h>
-
-#ifndef M_PI
-#define M_PI 3.14159265358979323846
-#endif
 
 /**
  * @brief Считывает с клавиатуры значение с плавающей точкой
@@ -43,6 +40,13 @@ double getAngleB(const double x1, const double y1,
                  const double x3, const double y3);
 
 /**
+ * @brief Переводит значение угла из радиан в градусы
+ * @param angleRad угол в радианах
+ * @return Значение угла в градусах
+ */
+double toDegrees(const double angleRad);
+
+/**
  * @brief Точка входа в программу
  * @return 0, если программа выполнена корректно, иначе не 0
  */
@@ -67,7 +71,7 @@ int main()
     else
     {
         double angleRad = getAngleB(x1, y1, x2, y2, x3, y3);
-        double angleDeg = angleRad * (180.0 / M_PI);
+        double angleDeg = toDegrees(angleRad);
         printf("Points are not located on one line\n");
         printf("Angle B = %lf radians (%lf degrees)\n", angleRad, angleDeg);
     }
@@ -78,7 +82,7 @@ int main()
 double getDouble()
 {
     double value = 0.0;
-    if (scanf("%lf", &value) != 1)
+    if (scanf("%lf", &value) != 1 || !isfinite(value))
     {
         printf("Error\n");
         exit(1);
@@ -118,4 +122,9 @@ double getAngleB(const double x1, const double y1,
     }
 
     return acos(cosB);
+}
+
+double toDegrees(const double angleRad)
+{
+    return angleRad * (180.0 / M_PI);
 }
