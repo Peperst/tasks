@@ -40,8 +40,15 @@ int main()
     printf("x\t\t y\t\t S\n");
     printf("--------------------------------------------------\n");
 
-    for (double x = xbegin; x < xend + step / 2.0; x += step)
+    for (int i = 0; ; i++)
     {
+        double x = xbegin + i * step;
+
+        if (x > xend + DBL_EPSILON)
+        {
+            break;
+        }
+
         printf("%lf\t %lf\t %lf\n", x, getY(x), getSum(x, e));
     }
 
