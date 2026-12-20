@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <float.h>
 #include <math.h>
 
 /**
@@ -140,7 +139,7 @@ double sumE(const double e)
     double a = -1.0 / 120.0;
     double result = 0.0;
 
-    for (int k = 1; fabs(a) >= e - DBL_EPSILON; k++)
+    for (int k = 1; fabs(a) >= e; k++)
     {
         result += a;
         a *= getCoef(k);
