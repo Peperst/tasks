@@ -66,7 +66,7 @@ double getSum(const double x, const double e)
     double result = 0.0;
     int n = 1;
 
-    while (fabs(a) >= e - DBL_EPSILON)
+    while (fabs(a) >= e)
     {
         result += a;
         a *= getCoef(x, n);
